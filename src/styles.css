@@ -180,9 +180,38 @@
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-8px); }
 }
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes slideInUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
 @utility animate-fade-up {
   animation: fadeUp 0.7s ease-out both;
 }
 @utility animate-float {
   animation: float 6s ease-in-out infinite;
+}
+@utility animate-slide-in-right {
+  animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@utility animate-slide-in-up {
+  animation: slideInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes menuOverlayIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes menuItemIn {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@utility animate-menu-overlay {
+  animation: menuOverlayIn 0.25s ease both;
+}
+@utility animate-menu-item {
+  animation: menuItemIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  opacity: 0;
 }
